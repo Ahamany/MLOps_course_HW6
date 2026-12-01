@@ -1,0 +1,7 @@
+FROM ghcr.io/astral-sh/uv:0.13.7-python3.12-bookworm-slim
+
+RUN uv pip install --system mlflow==3.17.2 boto3==1.43.117
+COPY init_storage.py /opt/init_storage.py
+
+WORKDIR /mlflow
+ENTRYPOINT ["python", "/opt/init_storage.py"]
