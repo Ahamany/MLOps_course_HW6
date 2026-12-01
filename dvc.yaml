@@ -31,3 +31,16 @@ stages:
       - train
     outs:
       - models
+
+  evaluate:
+    cmd: PYTHONPATH=src python -m homework.evaluate
+    deps:
+      - src/homework/evaluate.py
+      - src/homework/model.py
+      - src/homework/tracking.py
+      - models
+      - data/prepared/test.csv
+      - uv.lock
+    metrics:
+      - metrics.json:
+          cache: false
