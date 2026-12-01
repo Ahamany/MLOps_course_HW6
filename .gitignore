@@ -8,3 +8,7 @@ wheels/
 
 # Virtual environments
 .venv
+
+# Pipeline outputs managed by DVC
+/data/
+/models/

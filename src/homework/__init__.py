@@ -1,2 +1,1 @@
-def main() -> None:
-    print("Hello from homework!")
+"""Reproducible Wine classification experiments."""
