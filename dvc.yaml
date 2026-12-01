@@ -1,0 +1,20 @@
+stages:
+  fetch:
+    cmd: PYTHONPATH=src python -m homework.fetch_data
+    deps:
+      - src/homework/fetch_data.py
+      - uv.lock
+    outs:
+      - data/raw.csv
+
+  prepare:
+    cmd: PYTHONPATH=src python -m homework.prepare
+    deps:
+      - src/homework/fetch_data.py
+      - src/homework/prepare.py
+      - data/raw.csv
+      - uv.lock
+    params:
+      - prepare
+    outs:
+      - data/prepared
