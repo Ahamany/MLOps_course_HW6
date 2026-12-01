@@ -18,3 +18,29 @@ stages:
       - prepare
     outs:
       - data/prepared
+
+  train:
+    cmd: PYTHONPATH=src python -m homework.train
+    deps:
+      - src/homework/train.py
+      - src/homework/model.py
+      - src/homework/tracking.py
+      - data/prepared/train.csv
+      - uv.lock
+    params:
+      - train
+    outs:
+      - models
+
+  evaluate:
+    cmd: PYTHONPATH=src python -m homework.evaluate
+    deps:
+      - src/homework/evaluate.py
+      - src/homework/model.py
+      - src/homework/tracking.py
+      - models
+      - data/prepared/test.csv
+      - uv.lock
+    metrics:
+      - metrics.json:
+          cache: false
