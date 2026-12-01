@@ -12,3 +12,9 @@ wheels/
 # Pipeline outputs managed by DVC
 /data/
 /models/
+
+# Local tracking and runtime data
+/.local/
+/mlflow.db*
+/mlruns/
+/mlartifacts/

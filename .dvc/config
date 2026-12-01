@@ -1,0 +1,5 @@
+[core]
+    remote = rustfs
+['remote "rustfs"']
+    url = s3://dvc
+    endpointurl = http://127.0.0.1:9000
