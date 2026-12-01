@@ -26,6 +26,6 @@ class WineClassifier(nn.Module):
 
 
 def to_tensors(data, feature_columns):
-    features = torch.from_numpy(data[feature_columns].to_numpy(dtype="float32"))
-    targets = torch.from_numpy(data["target"].to_numpy(dtype="int64"))
+    features = torch.from_numpy(data[feature_columns].to_numpy(dtype="float32", copy=True))
+    targets = torch.from_numpy(data["target"].to_numpy(dtype="int64", copy=True))
     return features, targets
