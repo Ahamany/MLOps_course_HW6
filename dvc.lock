@@ -1,0 +1,120 @@
+schema: '2.0'
+stages:
+  fetch:
+    cmd: PYTHONPATH=src python -m homework.fetch_data
+    deps:
+    - path: src/homework/fetch_data.py
+      hash: md5
+      md5: 68e05651fb478c0da5e23f4da21d45a5
+      size: 360
+    - path: uv.lock
+      hash: md5
+      md5: 08d1856428f67c4118a6229161fabfee
+      size: 254426
+    outs:
+    - path: data/raw.csv
+      hash: md5
+      md5: 2925c4a8cd201c79d97d3d283429ef23
+      size: 12261
+  prepare:
+    cmd: PYTHONPATH=src python -m homework.prepare
+    deps:
+    - path: data/raw.csv
+      hash: md5
+      md5: 2925c4a8cd201c79d97d3d283429ef23
+      size: 12261
+    - path: src/homework/fetch_data.py
+      hash: md5
+      md5: 68e05651fb478c0da5e23f4da21d45a5
+      size: 360
+    - path: src/homework/prepare.py
+      hash: md5
+      md5: 1bdf5d1bcacf59484627b0537793802f
+      size: 748
+    - path: uv.lock
+      hash: md5
+      md5: 08d1856428f67c4118a6229161fabfee
+      size: 254426
+    params:
+      params.yaml:
+        prepare:
+          test_size: 0.2
+          seed: 42
+    outs:
+    - path: data/prepared
+      hash: md5
+      md5: e8f0ee81d8a6bd1606df171f888d6b1d.dir
+      size: 12438
+      nfiles: 2
+  train:
+    cmd: PYTHONPATH=src python -m homework.train
+    deps:
+    - path: data/prepared/train.csv
+      hash: md5
+      md5: 5ac769d42b290244ccdd91b8a01dddca
+      size: 9823
+    - path: src/homework/model.py
+      hash: md5
+      md5: d7b2b7d739ed0d47eae7af68ad451251
+      size: 1179
+    - path: src/homework/tracking.py
+      hash: md5
+      md5: 7ce5df2596dd6d918400f8d79aaa3dd8
+      size: 307
+    - path: src/homework/train.py
+      hash: md5
+      md5: b0ec27a3865a468e6b9f2d79fd80e457
+      size: 2550
+    - path: uv.lock
+      hash: md5
+      md5: 08d1856428f67c4118a6229161fabfee
+      size: 254426
+    params:
+      params.yaml:
+        train:
+          hidden_size: 32
+          bottleneck_size: 16
+          dropout: 0.1
+          lr: 0.005
+          weight_decay: 0.001
+          epochs: 120
+          seed: 42
+    outs:
+    - path: models
+      hash: md5
+      md5: 4b0c5a6824d82b62eecb55dd2a9a89a5.dir
+      size: 7826
+      nfiles: 2
+  evaluate:
+    cmd: PYTHONPATH=src python -m homework.evaluate
+    deps:
+    - path: data/prepared/test.csv
+      hash: md5
+      md5: f9747882339c7a11ad01c46e43bd9007
+      size: 2615
+    - path: models
+      hash: md5
+      md5: 4b0c5a6824d82b62eecb55dd2a9a89a5.dir
+      size: 7826
+      nfiles: 2
+    - path: src/homework/evaluate.py
+      hash: md5
+      md5: dd308725f558bd02e809c5dd61985ea9
+      size: 1494
+    - path: src/homework/model.py
+      hash: md5
+      md5: d7b2b7d739ed0d47eae7af68ad451251
+      size: 1179
+    - path: src/homework/tracking.py
+      hash: md5
+      md5: 7ce5df2596dd6d918400f8d79aaa3dd8
+      size: 307
+    - path: uv.lock
+      hash: md5
+      md5: 08d1856428f67c4118a6229161fabfee
+      size: 254426
+    outs:
+    - path: metrics.json
+      hash: md5
+      md5: cb2e3336b2f0a9c4f98e0c438d9737db
+      size: 117
