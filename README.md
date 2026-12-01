@@ -44,6 +44,15 @@ uv run --locked dvc exp show
 
 Сравните запуски `baseline` и `short-training` в MLflow.
 
+Если DVC 3.67.1 сообщает `UnicodeEncodeError` при `--temp`, укажите ASCII-путь к кешу DVC. Например, можно создать символьную ссылку на существующий кеш. Выполните эти команды из корня проекта один раз и повторите эксперимент.
+
+```bash
+cache_alias="$HOME/.cache/wine-mlops-homework/dvc-cache"
+mkdir -p "$(dirname "$cache_alias")"
+ln -s "$PWD/.dvc/cache" "$cache_alias"
+uv run --locked dvc cache dir --local "$cache_alias"
+```
+
 ## Хранение данных и артефактов
 
 MLflow хранит параметры и метрики в SQLite и загружает артефакты в бакет `mlflow` в RustFS. Для кеша DVC настроен отдельный бакет `dvc`. После прогона результаты можно выгрузить в него с помощью `dvc push`.
